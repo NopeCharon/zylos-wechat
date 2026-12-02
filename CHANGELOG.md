@@ -24,8 +24,9 @@ All notable changes to zylos-wechat will be documented in this file.
   failure is no longer retried, since a retry could store a message twice (#27)
 
 ### Fixed
-- An argument error from c4-receive (for example a NUL byte in the text) is
-  reported instead of thrown (#27)
+- Message text containing NUL bytes is delivered with the NUL bytes removed;
+  other c4-receive argument errors are reported and the user is asked to try
+  again later (#27)
 - An idle account no longer rewrites `accounts/<id>.sync.json` on every poll
   or `accounts/<id>.runtime.json` every minute; both are written only when
   their content changes, and `updatedAt` now means the last content change (#28)
